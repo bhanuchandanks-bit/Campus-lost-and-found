@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A campus lost and found portal to report, search and recover misplaced items.">
+  <title>CampusFind — Lost & Found Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-icon">C</span><span>CampusFind<small>LOST & FOUND PORTAL</small></span></a>
+    <nav><a href="#browse">Browse items</a><a href="#how-it-works">How it works</a></nav>
+    <button class="button button-primary" id="reportTopBtn">＋ Report an item</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR CAMPUS, CONNECTED</span>
+        <h1>Lost something?<br><em>Let's bring it home.</em></h1>
+        <p>A simple, trusted place for students to report lost belongings, share found items and reconnect them with their owners.</p>
+        <div class="hero-actions"><button class="button button-primary" id="reportHeroBtn">Report an item</button><a class="text-link" href="#browse">Explore listings <span>→</span></a></div>
+        <div class="trust-note"><span class="avatar-stack"><i>A</i><i>R</i><i>S</i></span><span>Helping your campus community look out for each other.</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-card card-wallet"><span class="emoji">👛</span><div><b>Wallet found</b><small>Library · 20 min ago</small></div><span class="dot"></span></div>
+        <div class="floating-card card-keys"><span class="emoji">🔑</span><div><b>Keys reported lost</b><small>Block C · Today</small></div></div>
+        <div class="hero-center"><span>📍</span><b>Find it.<br>Return it.</b><small>Better together.</small></div>
+        <div class="floating-card card-bottle"><span class="emoji">🧴</span><div><b>Water bottle</b><small>Sports ground · Yesterday</small></div></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Portal statistics">
+      <article><span class="stat-icon purple">▣</span><div><strong id="totalCount">0</strong><small>Total listings</small></div></article>
+      <article><span class="stat-icon orange">⌕</span><div><strong id="lostCount">0</strong><small>Still missing</small></div></article>
+      <article><span class="stat-icon green">✓</span><div><strong id="foundCount">0</strong><small>Found items</small></div></article>
+      <article><span class="stat-icon blue">♡</span><div><strong id="resolvedCount">0</strong><small>Returned home</small></div></article>
+    </section>
+
+    <section class="content-section" id="browse">
+      <div class="section-heading"><div><span class="eyebrow">COMMUNITY BOARD</span><h2>Browse campus listings</h2><p>Search for an item or help someone find theirs.</p></div><button class="button button-outline" id="reportBrowseBtn">＋ Add listing</button></div>
+      <div class="filter-bar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search item, location or description..." aria-label="Search listings"></label>
+        <select id="typeFilter" aria-label="Filter listing type"><option value="all">All listings</option><option value="Lost">Lost items</option><option value="Found">Found items</option></select>
+        <select id="categoryFilter" aria-label="Filter category"><option value="all">All categories</option><option>Electronics</option><option>Accessories</option><option>Books & Notes</option><option>Clothing</option><option>Other</option></select>
+        <select id="statusFilter" aria-label="Filter status"><option value="active">Active listings</option><option value="all">All statuses</option><option value="Resolved">Resolved</option></select>
+      </div>
+      <div class="listing-meta"><span id="resultsLabel">Showing listings</span><button id="clearFilters" class="clear-button">Clear filters</button></div>
+      <div class="listing-grid" id="listingGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>🔎</span><h3>No matching listings</h3><p>Try another search or clear your filters.</p></div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <span class="eyebrow">A LITTLE HELP GOES A LONG WAY</span><h2>How CampusFind works</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Report it</h3><p>Share the item name, category, location and whether it was lost or found.</p></article>
+        <article><span>02</span><h3>Find a match</h3><p>Browse listings and use search and filters to identify a possible match.</p></article>
+        <article><span>03</span><h3>Reconnect</h3><p>Contact the reporter and mark the listing resolved after a safe handover.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-icon">C</span><span>CampusFind<small>LOOK OUT FOR EACH OTHER.</small></span></a><span>Student-built community project · Demo data is stored in this browser.</span></footer>
+
+  <dialog id="listingDialog">
+    <form id="listingForm">
+      <div class="dialog-top"><div><span class="eyebrow">COMMUNITY LISTING</span><h2 id="dialogTitle">Report an item</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="listingId">
+      <div class="form-grid">
+        <label>Listing type<select id="itemType" required><option>Lost</option><option>Found</option></select></label>
+        <label>Category<select id="itemCategory" required><option>Electronics</option><option>Accessories</option><option>Books & Notes</option><option>Clothing</option><option>Other</option></select></label>
+      </div>
+      <label>Item name<input id="itemName" required maxlength="70" placeholder="e.g. Black wireless earbuds"></label>
+      <div class="form-grid">
+        <label>Campus location<input id="itemLocation" required maxlength="70" placeholder="e.g. Main library"></label>
+        <label>Date<input id="itemDate" type="date" required></label>
+      </div>
+      <label>Description<textarea id="itemDescription" required maxlength="350" rows="3" placeholder="Add identifying details, colour or brand. Avoid sharing private information."></textarea></label>
+      <div class="form-grid">
+        <label>Your name<input id="reporterName" required maxlength="60" placeholder="Your name"></label>
+        <label>Contact email<input id="reporterEmail" type="email" required maxlength="120" placeholder="name@example.com"></label>
+      </div>
+      <p class="form-hint">Demo note: contact details are stored only in this browser. Do not enter sensitive personal information.</p>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-light" id="cancelDialog">Cancel</button><button type="submit" class="button button-primary">Publish listing</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
